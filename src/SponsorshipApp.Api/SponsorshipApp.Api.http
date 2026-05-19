@@ -1,0 +1,6 @@
+@SponsorshipApp.Api_HostAddress = http://localhost:5196
+
+GET {{SponsorshipApp.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SponsorshipApp.Api/SponsorshipApp.Api.csproj" />
+    <Project Path="src/SponsorshipApp.Application/SponsorshipApp.Application.csproj" />
+    <Project Path="src/SponsorshipApp.Domain/SponsorshipApp.Domain.csproj" />
+    <Project Path="src/SponsorshipApp.Infrastructure/SponsorshipApp.Infrastructure.csproj" />
+  </Folder>
+</Solution>

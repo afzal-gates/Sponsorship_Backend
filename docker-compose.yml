@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: .
+    # No container_name set — Compose will auto-name as backend-api-1 to avoid
+    # collisions with sibling projects that also use "sponsorship-api".
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      # Points at the host's Postgres (the existing sponsorship-db container
+      # exposes 5432 on the host). To run an isolated DB, see the git history
+      # for the previous compose with a db service.
+      ConnectionStrings__DefaultConnection: Host=host.docker.internal;Port=5432;Database=sponsorship;Username=postgres;Password=postgres
+      JWT__SECRET: local_dev_secret_replace_me_with_a_long_random_string_min_32
+      JWT__ISSUER: SponsorshipApp
+      JWT__AUDIENCE: SponsorshipApp.Clients
+      CORS__ORIGINS: http://localhost:4200
+      FileStorage__RootPath: /app/uploads
+    ports:
+      - "5082:8080"
+    volumes:
+      - sponsorship-uploads:/app/uploads
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  sponsorship-uploads:
